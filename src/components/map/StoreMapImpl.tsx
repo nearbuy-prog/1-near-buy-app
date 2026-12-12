@@ -32,9 +32,8 @@ interface StoreMapProps {
 
 /**
  * Store map powered by Leaflet + OpenStreetMap. No API token required.
- * Tiles come from the public Carto Voyager basemap (or fall back to plain
- * OSM tiles), which gives a clean, light, NearBuy-tinted look without
- * needing a Mapbox account.
+ * Tiles come from the free public OpenStreetMap standard basemap, so the
+ * map renders without a Mapbox or CARTO account/key.
  */
 export function StoreMap({
   markers,
@@ -65,16 +64,13 @@ export function StoreMap({
       attributionControl: true,
     });
 
-    // CARTO Voyager — clean, light basemap, free for non-commercial use.
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 19,
-      },
-    ).addTo(map);
+    // OpenStreetMap standard tiles — free, no API key required.
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      subdomains: "abc",
+      maxZoom: 19,
+    }).addTo(map);
 
     mapRef.current = map;
     // Defer one tick so React commits the container size before Leaflet measures.
